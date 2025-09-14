@@ -1,22 +1,23 @@
 <template>
-  <div>
-    <Navbar />
-    <main class="container mt-4">
-      <router-view />
-    </main>
-  </div>
+  <Layout />
 </template>
 
 <script>
-import Navbar from './components/Navbar.vue'
+import Layout from './components/Layout.vue'
 
 export default {
-  components: { Navbar }
+  name: 'App',
+  components: {
+    Layout
+  }
 }
 </script>
 
 <style>
+/* Ако сакаш глобални стилови можеш тука да ги ставиш */
 body {
-  background-color: #f8f9fa;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #f9f9fb;
+  margin: 0;
 }
 </style>
