@@ -1,60 +1,28 @@
-# book-app
+ShelfIt
 
-This template should help get you started developing with Vue 3 in Vite.
+ShelfIt е веб апликација за преглед, пребарување и организирање на книги. Апликацијата овозможува корисниците да додаваат книги во Wishlist, да ги означуваат како прочитани и да остават оценки и коментари за нив.  
 
-## Recommended IDE Setup
+---
 
-[VSCode](https://code.visualstudio.com/) + [Volar](https://marketplace.visualstudio.com/items?itemName=Vue.volar) (and disable Vetur).
+## Features
 
-## Customize configuration
+- **Пребарување книги**: Може да пребарувате книги по наслов или автор.
+- **Филтрирање по категории**: Fiction, Science, History, Fantasy.
+- **Wishlist**: Додавање на книги кои корисникот сака да ги прочита.
+- **Read Books**: Ознака за прочитани книги со можност за оценка и коментар.
+- **User Profile**: Промена на Display Name и лозинка.
+- **Responsive Design**: Поддршка за десктоп и мобилни уреди.
+- **Firebase Integration**: Сите податоци се чуваат во Firebase Firestore и Authentication.
 
-See [Vite Configuration Reference](https://vite.dev/config/).
+---
 
-## Project Setup
+## Tech Stack
 
-```sh
-npm install
-```
+- **Frontend**: Vue 3, Vue Router, Pinia, Bootstrap 5
+- **Backend**: Firebase Firestore, Firebase Authentication
 
-### Compile and Hot-Reload for Development
+## Изработиле
 
-```sh
-npm run dev
-```
+- Маја Танкоска 221155 
+- Тамара Димчевска 223158
 
-### Compile and Minify for Production
-
-```sh
-npm run build
-```
-
-### Run Unit Tests with [Vitest](https://vitest.dev/)
-
-```sh
-npm run test:unit
-```
-
-### Run End-to-End Tests with [Playwright](https://playwright.dev)
-
-```sh
-# Install browsers for the first run
-npx playwright install
-
-# When testing on CI, must build the project first
-npm run build
-
-# Runs the end-to-end tests
-npm run test:e2e
-# Runs the tests only on Chromium
-npm run test:e2e -- --project=chromium
-# Runs the tests of a specific file
-npm run test:e2e -- tests/example.spec.ts
-# Runs the tests in debug mode
-npm run test:e2e -- --debug
-```
-
-### Lint with [ESLint](https://eslint.org/)
-
-```sh
-npm run lint
-```
