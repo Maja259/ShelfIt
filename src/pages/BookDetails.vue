@@ -120,7 +120,6 @@ export default {
         thumbnail: data.volumeInfo?.imageLinks?.thumbnail || 'https://via.placeholder.com/300x450?text=No+Cover'
       }
 
-      // Load reviews
       const q = query(collection(db, 'booksRatings'), where('bookId', '==', bookId))
       onSnapshot(q, snapshot => {
         reviews.value = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }))
@@ -189,7 +188,6 @@ export default {
 </script>
 
 <style scoped>
-/* ================= BOOK COVER ================= */
 .book-cover {
   max-height: 700px;
   object-fit: cover;
@@ -198,32 +196,30 @@ export default {
   border-radius: 15px;
 }
 
-/* ================= BUTTONS ================= */
 .btn-wishlist {
-  background-color: #A78D78; /* светло кафево */
+  background-color: #A78D78;
   color: #fff;
   border-radius: 30px;
   transition: all 0.3s ease;
 }
 .btn-wishlist:hover:not(:disabled) {
-  background-color: #6E473B; /* темно кафево при hover */
+  background-color: #6E473B;
 }
 
 .btn-read {
-  background-color: #291C0E; /* темно кафево */
+  background-color: #291C0E;
   color: #fff;
   border-radius: 30px;
   transition: all 0.3s ease;
 }
 
-/* ================= REVIEWS ================= */
 .reviews-section {
-  background-color: #F5E9DD; /* светло кафена позадина */
+  background-color: #F5E9DD;
   margin-top: 50px;
 }
 
 .review-card {
-  background-color: #E1D4C2; /* beige боја */
+  background-color: #E1D4C2;
   transition: all 0.2s ease;
 }
 .review-card:hover {

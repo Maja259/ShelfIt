@@ -1,11 +1,10 @@
 <template>
   <div>
-    <!-- HERO SECTION -->
     <section class="hero d-flex align-items-center text-light">
       <div class="container text-center">
-        <h1 class="display-4 fw-bold">Добредојде во ShelfIt</h1>
+        <h1 class="display-4 fw-bold">Welcome to ShelfIt</h1>
         <p class="lead">
-          Откриј нови книги, чувај ги омилените и сподели мислења со други љубители.
+          Explore new books, keep your favourites and share your opinion with the other users
         </p>
         <router-link
           to="/wishlist"
@@ -17,11 +16,9 @@
       </div>
     </section>
 
-    <!-- BOOKS LIST -->
     <div class="container mt-5">
       <h2 class="mb-4">Books</h2>
 
-      <!-- Filter/Search -->
       <div class="row mb-4">
         <div class="col-md-4 mb-2">
           <input
@@ -52,7 +49,6 @@
         </div>
       </div>
 
-      <!-- Books Grid -->
       <div class="row g-4">
         <div class="col-md-3" v-for="book in books" :key="book.id">
           <div class="card h-100 shadow-sm" :style="{ backgroundColor: colors.cardBg }">
@@ -77,7 +73,6 @@
         </div>
       </div>
 
-      <!-- Pagination -->
       <nav aria-label="Page navigation" class="mt-4">
         <ul class="pagination justify-content-center">
           <li class="page-item" :class="{ disabled: currentPage === 1 }">
@@ -128,7 +123,7 @@ export default {
         accent: "#A78D78",
         brown: "#6E473B",
         brownDark: "#291C0E",
-        cardBg: "#F5E9D8" // светло кафенкасто-жолта за позадина на картички
+        cardBg: "#F5E9D8"
       }
     }
   },

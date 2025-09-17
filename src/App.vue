@@ -14,7 +14,6 @@ export default {
 </script>
 
 <style>
-/* Ако сакаш глобални стилови можеш тука да ги ставиш */
 body {
   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
   background-color: #f9f9fb;

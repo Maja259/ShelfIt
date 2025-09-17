@@ -31,7 +31,6 @@
       </div>
     </div>
 
-    <!-- Rating Modal -->
     <div class="modal fade" id="ratingModal" tabindex="-1" aria-hidden="true">
       <div class="modal-dialog">
         <div class="modal-content">
@@ -136,20 +135,20 @@ export default {
 }
 
 .mark-read-btn {
-  background-color: #A78D78; /* кафеаво од палетата */
+  background-color: #A78D78;
   color: white;
 }
 
 .mark-read-btn:hover {
-  background-color: #6E473B; /* потемно кафеаво на hover */
+  background-color: #6E473B;
 }
 
 .remove-btn {
-  background-color: #7C0A02; /* црвено-кафеава */
+  background-color: #7C0A02;
   color: white;
 }
 
 .remove-btn:hover {
-  background-color: #B7410E; /* светло црвено-кафеава hover */
+  background-color: #B7410E;
 }
 </style>

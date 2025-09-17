@@ -16,9 +16,5 @@ const app = initializeApp(firebaseConfig);
 export const auth = getAuth(app);
 export const db = getFirestore(app);
 
-// // 🔥 Кога корисник се најавува/одјавува
-// onAuthStateChanged(auth, async (firebaseUser) => {
-//   const userStore = useUserStore()
-//   await userStore.setUser(firebaseUser)
-// })
+
 

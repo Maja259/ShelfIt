@@ -1,17 +1,14 @@
 <template>
   <div class="container mt-4">
 
-    <!-- Update Profile -->
     <div class="card mb-4 p-3 profile-card">
       <h4>Update Profile</h4>
 
-      <!-- Display Name -->
       <div class="mb-3">
         <label class="form-label">Display Name</label>
         <input v-model="displayName" class="form-control" />
       </div>
 
-      <!-- New Password -->
       <div class="mb-3">
         <label class="form-label">New Password</label>
         <input v-model="newPassword" type="password" class="form-control" placeholder="Enter new password" />
@@ -20,7 +17,6 @@
       <button class="btn btn-update" @click="updateProfile">Update Profile</button>
     </div>
 
-    <!-- Wishlist -->
     <div class="mb-4">
       <h4>Your Wish List</h4>
       <div v-if="wishlist.length === 0">Your wish list is empty.</div>
@@ -44,7 +40,6 @@
       </div>
     </div>
 
-    <!-- Read Books -->
     <div class="mb-4">
       <h4>Read Books</h4>
       <div v-if="readBooks.length === 0">You haven't marked any books as read yet.</div>
@@ -65,7 +60,6 @@
       </div>
     </div>
 
-    <!-- Rating Modal -->
     <div class="modal fade" id="ratingModal" tabindex="-1" aria-hidden="true">
       <div class="modal-dialog">
         <div class="modal-content">
@@ -187,7 +181,6 @@ export default {
 </script>
 
 <style scoped>
-/* Profile Card */
 .profile-card {
   background-color: #6E473B;
   color: #E1D4C2;
@@ -195,7 +188,6 @@ export default {
   padding: 20px;
 }
 
-/* Inputs */
 .form-control {
   border-radius: 5px;
   border: 1px solid #291C0E;
@@ -203,7 +195,6 @@ export default {
   color: #291C0E;
 }
 
-/* Buttons */
 .btn-update {
   background-color: #E1D4C2;
   color: #291C0E;
@@ -214,7 +205,6 @@ export default {
   background-color: #D9C4A9;
 }
 
-/* Wishlist & ReadBooks Cards */
 .card {
   width: 100%;
   background-color: #E1D4C2;
@@ -222,12 +212,10 @@ export default {
   transition: transform 0.2s;
 }
 
-/* Hover cards (except Mark as Read button) */
 .hover-card:hover {
   transform: translateY(-3px);
 }
 
-/* Buttons in wishlist */
 .btn-success {
   background-color: #6E473B;
   border: none;
@@ -248,7 +236,6 @@ export default {
   background-color: #5B0000;
 }
 
-/* Rating Modal */
 .modal-content {
   background-color: #A78D78;
   color: #291C0E;

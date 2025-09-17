@@ -44,7 +44,7 @@ export default {
           email: user.email,
           displayName: user.displayName
         });
-        this.$router.push("/"); // по успешен login
+        this.$router.push("/");
       } catch (error) {
         alert(error.message);
       }

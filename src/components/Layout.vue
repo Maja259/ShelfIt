@@ -46,11 +46,9 @@
           <div class="col-md-4 mb-3">
             <h5>About Us</h5>
             <p>
-              ShelfIt е апликација за љубителите на книги каде можете да чувате вашата
-              колекција, да пишувате коментари и да откривате нови наслови.
+              ShelfIt your favourite application for exploring books and keeping up with your favourite ones
             </p>
           </div>
-          <!-- Quick Links -->
           <div class="col-md-4 mb-3">
             <h5>Quick Links</h5>
             <ul class="list-unstyled">
@@ -96,7 +94,7 @@ export default {
   display: flex;
   flex-direction: column;
   min-height: 100vh;
-  background: #E1D4C2; /* светла позадина */
+  background: #E1D4C2;
 }
 
 main {

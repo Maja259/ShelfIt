@@ -16,16 +16,10 @@ export const useUserStore = defineStore('user', () => {
   const wishlist = ref([])
   const readBooks = ref([])
 
-  // =============================
-  // Helper: Reference to Firestore
-  // =============================
   const getUserDocRef = (uid) => doc(db, 'users', uid)
   const getWishlistRef = (uid) => collection(db, 'users', uid, 'wishlist')
   const getReadBooksRef = (uid) => collection(db, 'users', uid, 'readBooks')
 
-  // =============================
-  // Set user on login
-  // =============================
   const setUser = async (firebaseUser) => {
     if (firebaseUser) {
       user.value = {
@@ -34,13 +28,11 @@ export const useUserStore = defineStore('user', () => {
         displayName: firebaseUser.displayName || firebaseUser.email
       }
 
-      // Listen to wishlist changes
       const wishlistCol = getWishlistRef(firebaseUser.uid)
       onSnapshot(wishlistCol, (snapshot) => {
         wishlist.value = snapshot.docs.map(doc => doc.data())
       })
 
-      // Listen to readBooks changes
       const readCol = getReadBooksRef(firebaseUser.uid)
       onSnapshot(readCol, (snapshot) => {
         readBooks.value = snapshot.docs.map(doc => doc.data())
@@ -52,18 +44,13 @@ export const useUserStore = defineStore('user', () => {
     }
   }
 
-  // =============================
-  // Logout
-  // =============================
   const logout = () => {
     user.value = null
     wishlist.value = []
     readBooks.value = []
   }
 
-  // =============================
-  // Add to Wishlist
-  // =============================
+
   const addToWishlist = async (book) => {
     if (!user.value) return
     if (wishlist.value.find(b => b.id === book.id)) return
@@ -73,9 +60,6 @@ export const useUserStore = defineStore('user', () => {
     await setDoc(docRef, book)
   }
 
-  // =============================
-  // Remove from Wishlist
-  // =============================
   const removeFromWishlist = async (bookId) => {
     if (!user.value) return
     wishlist.value = wishlist.value.filter(b => b.id !== bookId)
@@ -83,9 +67,6 @@ export const useUserStore = defineStore('user', () => {
     await deleteDoc(docRef)
   }
 
-  // =============================
-  // Add to Read Books
-  // =============================
   const addToRead = async (book) => {
     if (!user.value) return
     if (readBooks.value.find(b => b.id === book.id)) return
@@ -94,13 +75,9 @@ export const useUserStore = defineStore('user', () => {
     const docRef = doc(getReadBooksRef(user.value.uid), book.id)
     await setDoc(docRef, { ...book, rating: null, comment: '' })
 
-    // Remove from wishlist automatically
     await removeFromWishlist(book.id)
   }
 
-  // =============================
-  // Rate a Read Book
-  // =============================
   const rateBook = async (bookId, rating, comment) => {
     if (!user.value) return
     const book = readBooks.value.find(b => b.id === bookId)
@@ -113,18 +90,13 @@ export const useUserStore = defineStore('user', () => {
     await setDoc(docRef, book)
   }
 
-  // =============================
-  // Update Profile (displayName only)
-  // =============================
+
   const updateUserProfile = async (updates) => {
     if (!user.value) return
     await updateProfile(auth.currentUser, updates)
     user.value.displayName = updates.displayName || user.value.displayName
   }
 
-  // =============================
-  // Update Password
-  // =============================
   const updateUserPassword = async (newPassword) => {
     if (!auth.currentUser) return
     try {
